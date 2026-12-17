@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn growth insights</title>
+<meta name="claude:search" content="A free tool that turns your LinkedIn data export into a growth report for content creators. Drop the zip, the unzipped folder or its CSV files and see your network growth, posting rhythm, topics, inbound connection requests, posting times and LinkedIn's inferred credibility scores. Everything is worked out in your own browser. Also called a LinkedIn analytics dashboard or LinkedIn export analyzer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#1B3A6B;--deep:#122a52;--purple:#7B5CD6;--lav:#c9b8ff;--bg:light-dark(#ffffff,#0e1626);--panel:light-dark(#f4f1fc,#17223a);--ink:light-dark(#14213d,#e9edf6);--muted:light-dark(#566079,#a4adc4);--line:light-dark(#e2def0,#27344f);--bar:light-dark(#1B3A6B,#8fb0e8);--acc:light-dark(#7B5CD6,#b49dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--muted);margin:0 0 18px;max-width:68ch}
+button,.btn{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,label.btn:focus-within,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+#hero{background:var(--navy);color:#fff;min-height:100vh;display:flex;align-items:center}
+#hero .wrap{width:100%}
+#hero[hidden],#samplenote[hidden],#invbox[hidden],#credbox[hidden]{display:none}
+#hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){#hero .grid{grid-template-columns:minmax(0,1fr)}}
+#hero h1{font-size:clamp(34px,5vw,52px)}
+#hero p{color:#d5def0;max-width:52ch}
+#drop{border:2px dashed #8ea6d4;border-radius:22px;background:var(--deep);padding:clamp(22px,4vw,40px);text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:background .2s,border-color .2s}
+#drop.over{background:#25467d;border-color:var(--lav)}
+#drop .zip{width:86px;height:104px}
+#drop .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#drop .btn{background:#fff;color:var(--navy);border-color:#fff}
+#drop .ghost{background:transparent;color:#fff;border-color:#8ea6d4}
+#drop input{position:absolute;width:1px;height:1px;opacity:0}
+#status{min-height:1.5em;color:var(--lav);font-weight:600}
+.steps{margin:18px 0 0;padding-left:1.2em;color:#d5def0}
+.steps li{margin:4px 0}
+.priv{font-size:14px;color:#aebbd6;margin-top:14px}
+</style>
+<header id="hero" class="band">
+  <div class="wrap grid">
+    <div>
+      <h1>See how your LinkedIn has grown</h1>
+      <p>Drop in your LinkedIn data export and get a growth report built for creators: network growth, posting rhythm, your topics, who reaches out to you and how LinkedIn rates your credibility.</p>
+      <ol class="steps">
+        <li>On a computer, click Me, then Settings &amp; Privacy, then Data privacy, then Get a copy of your data.</li>
+        <li>Pick the larger data archive and click Request archive.</li>
+        <li>Wait for LinkedIn's second email (it can take a day), download the zip and drop it here.</li>
+      </ol>
+      <p class="priv">Your file never leaves your device. It is read and analysed inside this page, and nothing is uploaded or saved.</p>
+    </div>
+    <div id="drop">
+      <svg class="zip" viewBox="0 0 86 104" aria-hidden="true"><path d="M8 4h50l24 24v68a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fff"/><path d="M58 4v20a4 4 0 0 0 4 4h20" fill="#dfe6f5"/><rect x="34" y="8" width="8" height="6" fill="#1B3A6B"/><rect x="42" y="14" width="8" height="6" fill="#1B3A6B"/><rect x="34" y="20" width="8" height="6" fill="#1B3A6B"/><rect x="42" y="26" width="8" height="6" fill="#1B3A6B"/><rect x="34" y="32" width="16" height="14" rx="3" fill="#7B5CD6"/><rect x="16" y="62" width="54" height="22" rx="5" fill="#1B3A6B"/><text x="43" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="12" fill="#fff">in .zip</text></svg>
+      <strong style="font-size:20px">Drop your LinkedIn export here</strong>
+      <span style="color:#c4cfe6">The .zip, the unzipped folder, or its CSV files</span>
+      <div class="row">
+        <label class="btn" for="f-files">Choose file<input id="f-files" type="file" accept=".zip,.csv" multiple></label>
+        <label class="btn ghost" for="f-dir">Choose folder<input id="f-dir" type="file" webkitdirectory multiple></label>
+      </div>
+      <button id="sample" class="ghost" type="button" style="border-color:#8ea6d4">Or see a sample report</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#report[hidden]{display:none}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+#title{font-size:clamp(30px,4.4vw,48px);max-width:24ch}
+#samplenote{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:3px solid var(--navy);margin-top:24px}
+:root[data-theme=dark] .figs{border-color:var(--bar)}
+.fig{padding:16px 16px 14px 0;border-bottom:1px solid var(--line)}
+.fig b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.4vw,40px);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.fig span{color:var(--muted);font-size:14px}
+.chart{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap;display:none;z-index:3}
+#growth svg{display:block;width:100%;height:300px}
+.alt{background:var(--panel)}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,4vw,56px)}
+</style>
+<main id="report" hidden>
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span id="samplenote" hidden>Sample data, not a real account</span>
+          <h1 id="title"></h1>
+          <p class="sub" id="lede" style="margin-top:10px"></p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="copy" type="button">Copy insights</button><button id="again" type="button">Analyse another export</button></div>
+      </div>
+      <div class="figs" id="figs"></div>
+      <div class="chart" id="growth" style="margin-top:28px"><h2>Your network over time</h2><p class="sub">Total connections at the end of each month.</p><svg role="img" aria-label="Line chart of total connections by month"></svg><div class="tip"></div></div>
+    </div>
+  </section>
+
+  <style>
+  #insights ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+  #insights li{background:var(--bg);border-radius:16px;padding:18px 20px;border-left:5px solid var(--acc)}
+  #insights li b{display:block;font-size:17px;margin-bottom:4px}
+  </style>
+  <section class="band alt" id="insights"><div class="wrap"><h2>What stands out</h2><p class="sub">Findings worked out from your export.</p><ol id="ins"></ol></div></section>
+
+  <style>
+  .cols{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line)}
+  .cols div{flex:1 1 0;background:var(--bar);border-radius:2px 2px 0 0;min-height:1px}
+  .cols.b div{background:var(--acc)}
+  .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:4px 0 18px}
+  .lbl{font-weight:700;margin:6px 0}
+  </style>
+  <section class="band" id="rhythm"><div class="wrap">
+    <h2>Posting rhythm and new connections</h2><p class="sub">Each bar is one month. Point at a bar for its numbers.</p>
+    <div class="chart"><div class="lbl">Posts per month</div><div class="cols" id="c-posts"></div><div class="axis" id="ax1"></div>
+    <div class="lbl">New connections per month</div><div class="cols b" id="c-conn"></div><div class="axis" id="ax2"></div><div class="tip"></div></div>
+  </div></section>
+
+  <style>
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:14px;border-bottom:2px solid var(--line);padding:8px}
+  td{border-bottom:1px solid var(--line);padding:8px}
+  td.n,th.n{text-align:right}
+  .heat{display:grid;gap:3px;font-size:13px;align-items:center}
+  .heat .c{border-radius:5px;text-align:center;padding:7px 0;font-weight:700;font-variant-numeric:tabular-nums}
+  .heat .h{color:var(--muted);text-align:center}
+  .heat .r{color:var(--ink);padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  </style>
+  <section class="band alt"><div class="wrap cols2">
+    <div><h2>Year by year</h2><p class="sub">The current year runs to the date of your export.</p><div class="scroll"><table class="stack" id="t-year"></table></div></div>
+    <div class="chart"><h2>What you post about</h2><p class="sub">Posts per year mentioning each theme, matched by keywords. A post can fall under several.</p><div class="scroll"><div class="heat" id="themes"></div></div><div class="tip"></div></div>
+  </div></section>
+
+  <style>
+  .hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 12px;align-items:center;font-size:15px}
+  .hb .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hb .bar{display:flex;align-items:center;gap:8px}
+  .hb .bar i{display:block;height:18px;border-radius:4px;background:var(--bar)}
+  .hb .bar.a i{background:var(--acc)}
+  .hb .bar span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+  .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:140px}
+  .wk div{background:var(--bar);border-radius:4px 4px 0 0}
+  .wkl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;color:var(--muted);font-size:13px;margin-top:4px}
+  .hrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:100px;margin-top:20px}
+  .hrs div{background:var(--acc);border-radius:2px 2px 0 0}
+  </style>
+  <section class="band"><div class="wrap cols2">
+    <div class="chart"><h2>When you post</h2><p class="sub">Posts by weekday, then by hour of day in UTC, the time LinkedIn records.</p><div class="wk" id="wk"></div><div class="wkl"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="hrs" id="hrs"></div><div class="axis"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div><div class="tip"></div></div>
+    <div class="chart" id="invbox"><h2>Who reaches out</h2><p class="sub" id="invsub">Connection requests you received and sent each month. LinkedIn only keeps recent requests in the export.</p><div class="hb" id="inv"></div><div class="tip"></div></div>
+  </div></section>
+
+  <section class="band alt" id="credbox"><div class="wrap cols2">
+    <div><h2>How LinkedIn rates you</h2><p class="sub">LinkedIn's own inferred credibility scores from the export, each from 0 to 5, first reading against the latest.</p><div class="scroll"><table class="stack" id="t-cred"></table></div></div>
+    <div><h2>Topics LinkedIn links you to</h2><p class="sub">LinkedIn's normalized knowledge score for your top topics, from 1 to 4.</p><div class="hb" id="topics"></div></div>
+  </div></section>
+
+  <section class="band"><div class="wrap cols2">
+    <div><h2>Where your connections work</h2><p class="sub">Top companies among your connections, by current employer.</p><div class="hb" id="comp"></div></div>
+    <div><h2>How you engage</h2><p class="sub">Reactions you gave to other people's posts, by type.</p><div class="hb" id="react"></div></div>
+  </div></section>
+
+  <style>
+  #search{font:16px Manrope,system-ui,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(100%,420px);min-height:44px;margin-bottom:12px}
+  #t-posts a{color:var(--acc);font-weight:700}
+  </style>
+  <section class="band alt"><div class="wrap">
+    <h2>Your posts</h2><p class="sub">Newest first, showing each post's opening line. Search to find one.</p>
+    <input id="search" type="search" placeholder="Search your posts" aria-label="Search your posts">
+    <div class="scroll"><table class="stack" id="t-posts"></table></div>
+    <p class="sub" id="postsmore" style="margin-top:10px"></p>
+  </div></section>
+
+  <style>
+  footer{background:var(--navy);color:#d5def0;font-size:14px}
+  footer b{color:#fff}
+  </style>
+  <footer class="band"><div class="wrap"><p style="margin:0 0 6px">LinkedIn's export has no follower counts, impressions or reactions received on your posts, so this report reads your growth from your network, the requests you receive, your own output and LinkedIn's inferred scores. For follower history, use Analytics, then Followers, then Export on LinkedIn.</p><p style="margin:0">Built by <b>Sara Saad, MSc</b>. Sharing what I learn along the way.</p></div></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const nf = new Intl.NumberFormat('en');
+const n = (v) => nf.format(Math.round(v));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const mkey = (d) => d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
+const mlabel = (k) => MON[+k.slice(5) - 1] + ' ' + k.slice(0, 4);
+const status = (t) => { $('status').textContent = t; };
+
+function pd(s) {
+  s = String(s || '').trim(); if (!s) return null;
+  let m;
+  if ((m = s.match(/^(\d{4})[-/](\d{2})[-/](\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/))) return new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)));
+  if ((m = s.match(/^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*[ -](\d{2,4})/))) { const mo = MON.indexOf(m[2][0].toUpperCase() + m[2].slice(1, 3).toLowerCase()); let y = +m[3]; if (y < 100) y += 2000; if (mo >= 0) return new Date(Date.UTC(y, mo, +m[1])); }
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4}),?\s*(\d{1,2}):(\d{2})\s*(AM|PM)?/i))) { let y = +m[3]; if (y < 100) y += 2000; let h = +m[4] % 12; if (/pm/i.test(m[6] || '')) h += 12; if (!m[6]) h = +m[4]; return new Date(Date.UTC(y, m[1] - 1, +m[2], h, +m[5])); }
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/))) { let y = +m[3]; if (y < 100) y += 2000; return new Date(Date.UTC(y, m[1] - 1, +m[2])); }
+  const t = Date.parse(s.replace(/ GMT| UTC/, '')); return isNaN(t) ? null : new Date(t);
+}
+function csv(text, headerStart) {
+  if (!text) return [];
+  if (headerStart) { const i = text.search(new RegExp('^' + headerStart, 'm')); if (i > 0) text = text.slice(i); }
+  return Papa.parse(text.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: true }).data;
+}
+
+/* ---------- reading files ---------- */
+async function readZip(file, out) {
+  const z = await JSZip.loadAsync(file, {});
+  const ents = Object.values(z.files).filter((e) => !e.dir && /\.csv$/i.test(e.name));
+  let i = 0;
+  for (const e of ents) { out[e.name.split('/').pop().toLowerCase()] = await e.async('string'); status('Reading ' + (++i) + ' of ' + ents.length + ' files…'); }
+}
+async function readFiles(files) {
+  const out = {};
+  for (const f of files) {
+    if (/\.zip$/i.test(f.name)) { status('Opening ' + f.name + '…'); await readZip(f, out); }
+    else if (/\.csv$/i.test(f.name)) out[f.name.toLowerCase()] = await f.text();
+  }
+  return out;
+}
+function walk(entry, list) {
+  return new Promise((res) => {
+    if (entry.isFile) entry.file((f) => { list.push(f); res(); }, res);
+    else if (entry.isDirectory) { const r = entry.createReader(); const all = []; const next = () => r.readEntries(async (es) => { if (!es.length) { for (const e of all) await walk(e, list); res(); } else { all.push(...es); next(); } }, res); next(); }
+    else res();
+  });
+}
+async function handle(files) {
+  try {
+    status('Reading your export…');
+    const raw = await readFiles(files);
+    if (!raw['connections.csv'] && !raw['shares.csv']) { status('No LinkedIn files found. Drop the zip LinkedIn emailed you, or the folder inside it.'); return; }
+    status('Working out your insights…');
+    render(analyse(raw), false);
+    status('');
+  } catch (e) { status('Could not read that file. Try the zip LinkedIn sent, or unzip it and choose the folder.'); }
+}
+
+/* ---------- analysis ---------- */
+const THEMES = [
+  ['AI & tech', /\b(ai|genai|llms?|gpt|chatgpt|claude|gemini|machine learning|deep learning|agents?|agentic|rag|automation|software|cloud|cyber\w*|tech)\b/],
+  ['Data & analytics', /\b(data|analytics|sql|python|dashboards?|power bi|tableau|excel)\b/],
+  ['Career & jobs', /\b(career|jobs?|hiring|hired|interviews?|cv|resume|internships?|promot\w*|new role|new position|opportunit\w*)\b/],
+  ['Learning & education', /\b(learn\w*|courses?|certif\w*|degree|graduat\w*|universit\w*|masters?|phd|scholarship|students?)\b/],
+  ['Events & speaking', /\b(conference|summit|events?|talks?|speak\w*|panel|workshops?|meetups?|webinars?|hackathons?|keynote)\b/],
+  ['Business & leadership', /\b(leader\w*|strategy|business|startups?|founders?|entrepreneur\w*|management|clients?|customers?)\b/],
+  ['Sustainability', /\b(climate|sustainab\w*|environment\w*|cop\d+|carbon|net zero|renewable)\b/],
+  ['Community & volunteering', /\b(volunteer\w*|community|mentor\w*|ambassador|nonprofit|ngo|youth)\b/],
+  ['Milestones & gratitude', /\b(excited|thrilled|proud|happy to (share|announce)|grateful|honou?red|milestone)\b/],
+];
+function analyse(raw) {
+  const R = {};
+  const prof = csv(raw['profile.csv'])[0] || {};
+  R.name = (prof['First Name'] || '').trim();
+  const reg = csv(raw['registration.csv'])[0];
+  R.joined = reg ? pd(reg['Registered At']) : null;
+
+  const conns = csv(raw['connections.csv'], 'First Name').map((r) => ({ d: pd(r['Connected On']), company: (r.Company || '').trim() })).filter((r) => r.d);
+  const posts = csv(raw['shares.csv']).map((r) => ({ d: pd(r.Date), text: r.ShareCommentary || '', link: r.ShareLink || '' })).filter((r) => r.d).sort((a, b) => b.d - a.d);
+  const comments = csv(raw['comments.csv']).map((r) => pd(r.Date)).filter(Boolean);
+  const reacts = csv(raw['reactions.csv']).map((r) => ({ d: pd(r.Date), t: r.Type })).filter((r) => r.d);
+  const invs = csv(raw['invitations.csv']).map((r) => ({ d: pd(r['Sent At']), dir: (r.Direction || '').toUpperCase() })).filter((r) => r.d);
+  return build(R, conns, posts, comments, reacts, invs, credibility(raw['inferred credibility scores.csv']));
+}
+function credibility(text) {
+  if (!text) return null;
+  const rows = csv(text); if (!rows.length) return null;
+  const dates = Object.keys(rows[0]).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+  if (!dates.length) return null;
+  const val = (r, ds) => { for (const d of ds) { const v = parseFloat(r[d]); if (!isNaN(v)) return { v, d }; } return null; };
+  const scores = rows.filter((r) => r.ScoreType === 'Notability').map((r) => { const f = val(r, dates), l = val(r, dates.slice().reverse()); return f && l ? { name: r.Category, first: f.v, fd: f.d, latest: l.v, ld: l.d } : null; }).filter(Boolean);
+  const topics = rows.filter((r) => r.ScoreType === 'Knowledge' && /^Topic normalized/.test(r.Category || '')).map((r) => { const l = val(r, dates.slice().reverse()); return l ? { name: r.Topic, v: l.v } : null; }).filter(Boolean).sort((a, b) => b.v - a.v).slice(0, 10);
+  return { scores, topics };
+}
+function build(R, conns, posts, comments, reacts, invs, cred) {
+  const all = [...conns.map((c) => c.d), ...posts.map((p) => p.d), ...comments, ...reacts.map((r) => r.d)];
+  const end = new Date(Math.max(...all));
+  let start = R.joined || new Date(Math.min(...all));
+  const months = [];
+  for (let d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1)); d <= end; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) months.push(mkey(d));
+  const count = (arr) => { const m = {}; arr.forEach((d) => { const k = mkey(d); m[k] = (m[k] || 0) + 1; }); return m; };
+  const cP = count(posts.map((p) => p.d)), cC = count(conns.map((c) => c.d)), cM = count(comments), cR = count(reacts.map((r) => r.d));
+  let tot = 0;
+  R.monthly = months.map((k) => { tot += cC[k] || 0; return { k, posts: cP[k] || 0, conn: cC[k] || 0, comments: cM[k] || 0, reacts: cR[k] || 0, total: tot }; });
+  R.start = months[0]; R.end = end;
+  const years = [...new Set(months.map((k) => k.slice(0, 4)))];
+  R.yearly = years.map((y) => {
+    const ms = R.monthly.filter((m) => m.k.startsWith(y));
+    const yp = posts.filter((p) => String(p.d.getUTCFullYear()) === y);
+    const words = yp.map((p) => p.text.split(/\s+/).filter(Boolean).length).filter((w) => w > 0);
+    return { y, posts: yp.length, words: words.length ? Math.round(words.reduce((a, b) => a + b, 0) / words.length) : 0, conn: ms.reduce((a, m) => a + m.conn, 0), total: ms[ms.length - 1].total, comments: ms.reduce((a, m) => a + m.comments, 0), reacts: ms.reduce((a, m) => a + m.reacts, 0) };
+  });
+  R.posts = posts.map((p) => { const low = p.text.toLowerCase(); return { ...p, hook: (p.text.split('\n').map((l) => l.replace(/^"+|"+$/g, '').trim()).find(Boolean) || '(shared without text)').slice(0, 160), words: p.text.split(/\s+/).filter(Boolean).length, themes: THEMES.filter(([, re]) => re.test(low)).map(([t]) => t) }; });
+  R.themes = THEMES.map(([t]) => ({ t, by: years.map((y) => R.posts.filter((p) => String(p.d.getUTCFullYear()) === y && p.themes.includes(t)).length) })).filter((x) => x.by.some(Boolean));
+  R.years = years;
+  R.wk = DAYS.map((_, i) => posts.filter((p) => (p.d.getUTCDay() + 6) % 7 === i).length);
+  R.hrs = Array.from({ length: 24 }, (_, h) => posts.filter((p) => p.d.getUTCHours() === h).length);
+  const im = {}; invs.forEach((v) => { const k = mkey(v.d); im[k] = im[k] || { in: 0, out: 0 }; v.dir === 'INCOMING' ? im[k].in++ : im[k].out++; });
+  R.inv = Object.keys(im).sort().map((k) => ({ k, ...im[k] }));
+  const cm = {}; conns.forEach((c) => { if (c.company) cm[c.company] = (cm[c.company] || 0) + 1; });
+  R.companies = Object.entries(cm).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const rm = {}; reacts.forEach((r) => { const t = (r.t || 'OTHER').toLowerCase(); rm[t] = (rm[t] || 0) + 1; });
+  const RN = { like: 'Like', empathy: 'Love', praise: 'Celebrate', interest: 'Insightful', entertainment: 'Funny', appreciation: 'Support', maybe: 'Curious' };
+  R.reacts = Object.entries(rm).sort((a, b) => b[1] - a[1]).map(([k, v]) => [RN[k] || k, v]);
+  R.cred = cred;
+  R.totals = { conn: conns.length, posts: posts.length, comments: comments.length, reacts: reacts.length, inIn: invs.filter((v) => v.dir === 'INCOMING').length, inOut: invs.filter((v) => v.dir !== 'INCOMING').length };
+  R.insights = insights(R);
+  return R;
+}
+function insights(R) {
+  const I = [], T = R.totals, M = R.monthly;
+  const yrs = R.yearly;
+  if (T.conn) {
+    const best = yrs.reduce((a, b) => (b.conn > a.conn ? b : a));
+    I.push(['Your strongest growth year was ' + best.y, n(best.conn) + ' new connections that year, ' + Math.round((best.conn / T.conn) * 100) + '% of your whole network.']);
+  }
+  if (T.posts) {
+    const bp = yrs.reduce((a, b) => (b.posts > a.posts ? b : a));
+    const bm = M.reduce((a, b) => (b.posts > a.posts ? b : a));
+    I.push(['Your busiest posting year was ' + bp.y, n(bp.posts) + ' posts, about ' + (bp.posts / 52).toFixed(1) + ' a week. Your single busiest month was ' + mlabel(bm.k) + ' with ' + bm.posts + ' posts.']);
+    const from = M.findIndex((m) => m.posts > 0); const span = M.slice(from); const active = span.filter((m) => m.posts > 0).length;
+    let best = 0, cur = 0; span.forEach((m) => { cur = m.posts > 0 ? cur + 1 : 0; best = Math.max(best, cur); });
+    I.push(['You posted in ' + Math.round((active / span.length) * 100) + '% of months', 'Since your first post you were active in ' + active + ' of ' + span.length + ' months. Your longest unbroken run was ' + best + ' months in a row.']);
+    const withP = M.filter((m) => m.posts > 0), noP = M.filter((m) => m.posts === 0 && m.total > 0);
+    if (withP.length > 2 && noP.length > 2) {
+      const a = withP.reduce((s, m) => s + m.conn, 0) / withP.length, b = noP.reduce((s, m) => s + m.conn, 0) / noP.length;
+      if (b > 0 && a > b) I.push(['Posting months grow your network faster', 'In months you posted you added ' + n(a) + ' connections on average, against ' + n(b) + ' in months you did not, ' + (a / b).toFixed(1) + '× as many.']);
+    }
+    const d = R.wk.indexOf(Math.max(...R.wk)), h = R.hrs.indexOf(Math.max(...R.hrs));
+    I.push(['You post most on ' + ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][d], 'Your most common posting hour is ' + h + ':00 to ' + (h + 1) + ':00 UTC.']);
+    if (R.themes.length) {
+      const tt = R.themes.map((t) => ({ t: t.t, s: t.by.reduce((a, b) => a + b, 0), last: t.by[t.by.length - 1] })).sort((a, b) => b.s - a.s);
+      const lastY = R.years[R.years.length - 1];
+      const nowTop = tt.slice().sort((a, b) => b.last - a.last)[0];
+      I.push(['Your main topic is ' + tt[0].t, 'It appears in ' + tt[0].s + ' posts overall. In ' + lastY + ' your most frequent theme is ' + nowTop.t + ' (' + nowTop.last + ' posts).']);
+    }
+    const ly = yrs.filter((y) => y.words > 0);
+    if (ly.length > 1) { const f = ly[0], l = ly[ly.length - 1]; I.push(['Your posts are ' + (l.words >= f.words ? 'longer' : 'shorter') + ' than when you started', 'An average of ' + l.words + ' words in ' + l.y + ', against ' + f.words + ' in ' + f.y + '.']); }
+  }
+  if (T.inIn) I.push(['People come to you', 'You received ' + n(T.inIn) + ' connection requests and sent ' + n(T.inOut) + ' in the period the export covers' + (T.inOut ? ', ' + (T.inIn / T.inOut).toFixed(1) + '× more inbound than outbound.' : '.')]);
+  if (T.comments && T.posts) I.push(['You engage as much as you publish', 'You wrote ' + n(T.comments) + ' comments and gave ' + n(T.reacts) + ' reactions, about ' + (T.comments / T.posts).toFixed(1) + ' comments for every post you published.']);
+  const agg = R.cred && R.cred.scores.find((s) => /aggregated/i.test(s.name));
+  if (agg && agg.latest !== agg.first) I.push(['LinkedIn rates you ' + (agg.latest > agg.first ? 'higher' : 'lower') + ' than before', 'Your inferred notability score moved from ' + agg.first + ' to ' + agg.latest + ' (out of 5) between ' + agg.fd + ' and ' + agg.ld + '.']);
+  return I;
+}
+
+/* ---------- drawing ---------- */
+let STATE = null;
+function render(R, sample) {
+  STATE = R;
+  $('samplenote').hidden = !sample;
+  const last = R.monthly[R.monthly.length - 1];
+  $('title').textContent = (R.name ? R.name + ', you' : 'You') + ' grew to ' + n(last.total) + ' connections';
+  $('lede').textContent = 'From ' + mlabel(R.start) + ' to ' + R.end.getUTCDate() + ' ' + mlabel(mkey(R.end)) + ': ' + n(R.totals.posts) + ' posts, ' + n(R.totals.comments) + ' comments and ' + n(R.totals.reacts) + ' reactions.';
+  const agg = R.cred && R.cred.scores.find((s) => /aggregated/i.test(s.name));
+  const figs = [[n(last.total), 'Connections'], [n(R.totals.posts), 'Posts published'], [n(R.totals.inIn), 'Requests received'], [n(R.totals.comments), 'Comments written'], [n(R.totals.reacts), 'Reactions given']];
+  if (agg) figs.push([agg.latest, 'LinkedIn notability, of 5']);
+  $('figs').innerHTML = figs.map(([v, l]) => '<div class="fig"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('');
+  $('ins').innerHTML = R.insights.map(([h, t]) => '<li><b>' + esc(h) + '</b>' + esc(t) + '</li>').join('');
+
+  const mx = (a) => Math.max(1, ...a);
+  const pm = mx(R.monthly.map((m) => m.posts)), cmx = mx(R.monthly.map((m) => m.conn));
+  $('c-posts').innerHTML = R.monthly.map((m) => '<div style="height:' + (m.posts / pm) * 100 + '%" data-tip="' + esc(mlabel(m.k) + ': ' + m.posts + ' posts') + '"></div>').join('');
+  $('c-conn').innerHTML = R.monthly.map((m) => '<div style="height:' + (m.conn / cmx) * 100 + '%" data-tip="' + esc(mlabel(m.k) + ': ' + n(m.conn) + ' new connections') + '"></div>').join('');
+  const ax = '<span>' + esc(mlabel(R.monthly[0].k)) + '</span><span>' + esc(mlabel(last.k)) + '</span>';
+  $('ax1').innerHTML = ax; $('ax2').innerHTML = ax;
+
+  $('t-year').innerHTML = '<thead><tr><th>Year</th><th class="n">Posts</th><th class="n">Avg words</th><th class="n">New connections</th><th class="n">Connections at year end</th><th class="n">Comments</th><th class="n">Reactions given</th></tr></thead><tbody>' +
+    R.yearly.map((y) => '<tr><td>' + esc(y.y) + '</td><td class="n">' + n(y.posts) + '</td><td class="n">' + n(y.words) + '</td><td class="n">' + n(y.conn) + '</td><td class="n">' + n(y.total) + '</td><td class="n">' + n(y.comments) + '</td><td class="n">' + n(y.reacts) + '</td></tr>').join('') + '</tbody>';
+
+  const tm = Math.max(1, ...R.themes.flatMap((t) => t.by));
+  const heat = $('themes'); heat.style.gridTemplateColumns = 'minmax(9em,1.6fr) repeat(' + R.years.length + ',minmax(38px,1fr))'; heat.style.minWidth = (150 + R.years.length * 42) + 'px';
+  heat.innerHTML = '<span></span>' + R.years.map((y) => '<span class="h">' + esc(y) + '</span>').join('') +
+    R.themes.map((t) => '<span class="r">' + esc(t.t) + '</span>' + t.by.map((v, i) => { const o = v / tm; return '<span class="c" style="background:color-mix(in srgb,var(--acc) ' + Math.round(8 + o * 92) + '%,transparent);color:' + (o > 0.5 ? '#fff' : 'var(--ink)') + '" data-tip="' + esc(t.t + ', ' + R.years[i] + ': ' + v + ' posts') + '">' + v + '</span>'; }).join('')).join('');
+
+  const wm = mx(R.wk), hm = mx(R.hrs);
+  $('wk').innerHTML = R.wk.map((v, i) => '<div style="height:' + Math.max(2, (v / wm) * 100) + '%" data-tip="' + esc(DAYS[i] + ': ' + v + ' posts') + '"></div>').join('');
+  $('hrs').innerHTML = R.hrs.map((v, h) => '<div style="height:' + Math.max(2, (v / hm) * 100) + '%" data-tip="' + esc(h + ':00 UTC: ' + v + ' posts') + '"></div>').join('');
+
+  const hb = (rows, max, cls) => rows.map(([t, v, tip]) => '<span class="t" title="' + esc(t) + '">' + esc(t) + '</span><span class="bar ' + (cls || '') + '"' + (tip ? ' data-tip="' + esc(tip) + '"' : '') + '><i style="width:' + Math.max(1, (v / max) * 82) + '%"></i><span>' + esc(typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(2) : n(v)) + '</span></span>').join('');
+  $('invbox').hidden = !R.inv.length;
+  if (R.inv.length) {
+    const im = Math.max(1, ...R.inv.flatMap((m) => [m.in, m.out]));
+    $('inv').innerHTML = R.inv.map((m) => '<span class="t">' + esc(mlabel(m.k)) + '</span><span style="display:grid;gap:3px">' + hb([['', m.in]], im).replace(/^<span class="t"[^>]*><\/span>/, '') + hb([['', m.out]], im, 'a').replace(/^<span class="t"[^>]*><\/span>/, '') + '</span>').join('');
+    $('invsub').textContent = 'Requests you received (blue) and sent (purple) each month. LinkedIn keeps only recent requests in the export.';
+  }
+  $('credbox').hidden = !R.cred;
+  if (R.cred) {
+    $('t-cred').innerHTML = '<thead><tr><th>Score</th><th class="n">First</th><th class="n">Latest</th><th class="n">Change</th></tr></thead><tbody>' +
+      R.cred.scores.map((s) => { const c = Math.round((s.latest - s.first) * 100) / 100; return '<tr><td>' + esc(s.name) + '</td><td class="n">' + esc(s.first) + '</td><td class="n">' + esc(s.latest) + '</td><td class="n" style="color:' + (c > 0 ? 'var(--acc);font-weight:700' : 'inherit') + '">' + (c > 0 ? '+' : '') + esc(c) + '</td></tr>'; }).join('') + '</tbody>';
+    $('topics').innerHTML = hb(R.cred.topics.map((t) => [t.name, t.v]), 4);
+  }
+  const cm = Math.max(1, ...R.companies.map((c) => c[1]));
+  $('comp').innerHTML = R.companies.length ? hb(R.companies, cm) : '<p class="sub">Your export has no company details for connections.</p>';
+  const rmx = Math.max(1, ...R.reacts.map((r) => r[1]));
+  $('react').innerHTML = hb(R.reacts, rmx, 'a');
+  posts('');
+  $('hero').hidden = true; $('report').hidden = false; window.scrollTo(0, 0);
+  drawGrowth();
+}
+function posts(q) {
+  q = q.toLowerCase();
+  const rows = STATE.posts.filter((p) => !q || p.text.toLowerCase().includes(q));
+  const shown = rows.slice(0, 50);
+  $('t-posts').innerHTML = '<thead><tr><th>Date</th><th>Opening line</th><th>Themes</th><th class="n">Words</th><th>Link</th></tr></thead><tbody>' +
+    shown.map((p) => '<tr><td style="white-space:nowrap">' + esc(p.d.getUTCDate() + ' ' + MON[p.d.getUTCMonth()] + ' ' + p.d.getUTCFullYear()) + '</td><td>' + esc(p.hook) + '</td><td>' + esc(p.themes.join(', ') || '–') + '</td><td class="n">' + p.words + '</td><td>' + (/^https:\/\//.test(p.link) ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">Open</a>' : '') + '</td></tr>').join('') + '</tbody>';
+  $('postsmore').textContent = rows.length > 50 ? 'Showing 50 of ' + n(rows.length) + ' posts. Search to narrow them down.' : n(rows.length) + ' posts.';
+}
+function drawGrowth() {
+  if (!STATE) return;
+  const svg = $('growth').querySelector('svg'), W = svg.clientWidth || 600, H = 300, L = 54, Rr = 12, T = 12, B = 28;
+  const d = STATE.monthly, max = Math.max(1, d[d.length - 1].total);
+  const step = Math.pow(10, Math.floor(Math.log10(max))) / (max / Math.pow(10, Math.floor(Math.log10(max))) < 3 ? 2 : 1);
+  const top = Math.ceil(max / step) * step;
+  const x = (i) => L + (i / Math.max(1, d.length - 1)) * (W - L - Rr), y = (v) => T + (1 - v / top) * (H - T - B);
+  const ticks = []; for (let v = 0; v <= top; v += step) ticks.push(v);
+  const pts = d.map((m, i) => x(i).toFixed(1) + ',' + y(m.total).toFixed(1)).join(' ');
+  const yrs = d.map((m, i) => [m.k, i]).filter(([k]) => k.endsWith('-01'));
+  const every = Math.ceil(yrs.length / Math.max(1, Math.floor((W - L) / 56)));
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = ticks.map((v) => '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="13" fill="var(--muted)">' + n(v) + '</text>').join('') +
+    yrs.filter((_, j) => j % every === 0).map(([k, i]) => '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" fill="var(--muted)">' + k.slice(0, 4) + '</text>').join('') +
+    '<polygon points="' + L + ',' + y(0) + ' ' + pts + ' ' + x(d.length - 1) + ',' + y(0) + '" fill="var(--acc)" opacity=".15"/><polyline points="' + pts + '" fill="none" stroke="var(--bar)" stroke-width="3" stroke-linejoin="round"/><circle id="gdot" r="5" fill="var(--acc)" style="display:none"/>';
+  svg.onpointermove = (e) => {
+    const r = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(d.length - 1, Math.round(((e.clientX - r.left - L) / (W - L - Rr)) * (d.length - 1))));
+    const dot = $('gdot'); dot.style.display = ''; dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(d[i].total));
+    tip($('growth'), e, mlabel(d[i].k) + ': ' + n(d[i].total) + ' connections (+' + n(d[i].conn) + ')');
+  };
+  svg.onpointerleave = () => { $('gdot').style.display = 'none'; $('growth').querySelector('.tip').style.display = 'none'; };
+}
+function tip(box, e, text) {
+  const t = box.querySelector(':scope > .tip'); if (!t) return;
+  t.textContent = text; t.style.display = 'block';
+  const r = box.getBoundingClientRect();
+  t.style.left = Math.max(0, Math.min(r.width - t.offsetWidth, e.clientX - r.left + 12)) + 'px';
+  t.style.top = Math.max(0, e.clientY - r.top - t.offsetHeight - 10) + 'px';
+}
+document.addEventListener('pointermove', (e) => {
+  const el = e.target.closest && e.target.closest('[data-tip]');
+  document.querySelectorAll('.chart > .tip').forEach((t) => { if (!el || !t.parentElement.contains(el)) t.style.display = 'none'; });
+  if (el) { const box = el.closest('.chart'); if (box) tip(box, e, el.dataset.tip); }
+});
+
+/* ---------- sample ---------- */
+function sample() {
+  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const conns = [], posts = [], comments = [], reacts = [], invs = [];
+  const words = ['Excited to share that I joined a new data team', 'Three lessons from my first AI project', 'Notes from the summit this week', 'How I learned SQL in a month', 'Grateful for my mentors this year', 'Why RAG beats fine-tuning for most teams', 'My favourite Python tricks for analysts', 'What a hackathon taught me about leadership'];
+  const cos = ['Microsoft', 'Google', 'Deloitte', 'PwC', 'Amazon', 'IBM', 'Vodafone', 'Accenture'];
+  for (let m = 0; m < 56; m++) {
+    const base = Date.UTC(2022, m, 1), act = m > 12 && m < 30 ? 1.6 : m > 46 ? 1.9 : 0.7;
+    const np = Math.floor(rnd() * 6 * act); const nc = Math.floor((20 + rnd() * 60) * (0.4 + act * 0.6));
+    for (let i = 0; i < np; i++) { const d = new Date(base + rnd() * 27 * 864e5 + (7 + rnd() * 10) * 36e5); const w = words[Math.floor(rnd() * words.length)]; posts.push({ d, text: w + '\n' + 'More details here. '.repeat(10 + Math.floor(rnd() * 20)), link: '' }); }
+    for (let i = 0; i < nc; i++) conns.push({ d: new Date(base + rnd() * 27 * 864e5), company: cos[Math.floor(rnd() * rnd() * cos.length)] });
+    for (let i = 0; i < np * 3 + rnd() * 4; i++) comments.push(new Date(base + rnd() * 27 * 864e5));
+    for (let i = 0; i < 15 + rnd() * 30 * act; i++) reacts.push({ d: new Date(base + rnd() * 27 * 864e5), t: ['LIKE', 'LIKE', 'EMPATHY', 'PRAISE', 'INTEREST'][Math.floor(rnd() * 5)] });
+    if (m > 45) for (let i = 0; i < nc * 1.5; i++) invs.push({ d: new Date(base + rnd() * 27 * 864e5), dir: rnd() < 0.78 ? 'INCOMING' : 'OUTGOING' });
+  }
+  posts.sort((a, b) => b.d - a.d);
+  const cred = { scores: [['Aggregated notability score', 1.1, 1.5], ['Visibility', 2, 3], ['Public reach', 1, 2], ['Thought leadership', 2, 3], ['Event speaker', 1, 1]].map(([name, first, latest]) => ({ name, first, latest, fd: '2026-02-01', ld: '2026-08-01' })), topics: [['AI Tools & Applications', 2.8], ['Cloud, Data & Infrastructure', 2.6], ['Career Development & Professional Growth', 2.4], ['Tech Events & Innovation Ecosystems', 2.2]].map(([name, v]) => ({ name, v })) };
+  render(build({ name: 'Sara', joined: new Date(Date.UTC(2022, 0, 3)) }, conns, posts, comments, reacts, invs, cred), true);
+}
+
+/* ---------- wiring ---------- */
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
+drop.addEventListener('drop', async (e) => {
+  e.preventDefault();
+  const items = [...(e.dataTransfer.items || [])].map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  if (items.length) { const list = []; status('Reading your export…'); for (const it of items) await walk(it, list); handle(list); }
+  else handle([...e.dataTransfer.files]);
+});
+$('f-files').addEventListener('change', (e) => handle([...e.target.files]));
+$('f-dir').addEventListener('change', (e) => handle([...e.target.files]));
+$('sample').addEventListener('click', sample);
+$('again').addEventListener('click', () => { STATE = null; $('report').hidden = true; $('hero').hidden = false; $('f-files').value = ''; $('f-dir').value = ''; status(''); window.scrollTo(0, 0); });
+$('copy').addEventListener('click', async () => {
+  if (!STATE) return;
+  const txt = $('title').textContent + '\n' + $('lede').textContent + '\n\n' + STATE.insights.map(([h, t]) => '- ' + h + '. ' + t).join('\n');
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copied'; } catch (_) { $('copy').textContent = 'Copy not allowed here'; }
+  setTimeout(() => { $('copy').textContent = 'Copy insights'; }, 2000);
+});
+$('search').addEventListener('input', (e) => posts(e.target.value));
+const ro = new ResizeObserver(drawGrowth); ro.observe($('growth'));
+addEventListener('claude:export', (e) => { if (STATE) e.detail.setRows('#t-posts', STATE.posts.map((p) => ({ Date: p.d.toISOString().slice(0, 10), 'Opening line': p.hook, Themes: p.themes.join(', '), Words: p.words, Link: p.link }))); });
+}
+</script>
+</body>
+</html>
